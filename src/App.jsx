@@ -4,12 +4,10 @@ import { loadFromLocalStorage } from './store/index';
 
 import Router from "./Router"
 
-<BrowserRouter basename={import.meta.env.BASE_URL}></BrowserRouter>
-
 function App() {
   loadFromLocalStorage();
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Router />
     </BrowserRouter>
   )
