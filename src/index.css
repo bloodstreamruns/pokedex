@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-400: #1f3a6b;
+  --color-secondary-400: #f3e7c9;
+  --color-accent-400: #8c2a2a;
+  --color-dex-dark: #3b2a1a;
+  --color-dex-mid: #b98a3e;
+  --color-dex-light: #e8d5a8;
+  --color-dex-gold: #c9a227;
+}
+
+:root {
+  @apply text-dex-dark antialiased;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-weight: 600;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  @apply box-border;
+}
+
+html,
+body,
+#root {
+  @apply w-full min-w-[320px] min-h-full h-full m-0 p-0;
+}
+
+body {
+  background-color: #d6c29a;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.28), transparent 22rem),
+    radial-gradient(circle at 85% 85%, rgba(120, 80, 30, 0.18), transparent 24rem);
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+ul {
+  @apply m-0 p-0 list-none;
+}
+
+#root {
+  @apply p-5;
+}
+
+#root .page {
+  @apply flex w-full h-full min-h-0 gap-[18px];
+}
+
+#root .page .page-right {
+  @apply flex flex-1 min-w-0 min-h-0 flex-col gap-[18px];
+}
+
+#root header.page-header {
+  @apply grid grid-cols-[minmax(180px,1fr)_minmax(220px,420px)_minmax(130px,1fr)] items-center min-h-[76px] px-[18px] py-[14px] text-secondary-400 border-[6px] border-double border-dex-gold rounded-sm;
+  background: linear-gradient(180deg, #2a4a85 0%, #1f3a6b 100%);
+  box-shadow: 0 6px 14px rgba(59, 42, 26, 0.35);
+}
+
+.brand h1 {
+  @apply m-0 text-[1.3rem] font-bold tracking-[0.22em] uppercase text-dex-gold;
+  font-variant: small-caps;
+  text-shadow: 1px 1px 0 #0f1f3d;
+}
+
+.searchbar {
+  @apply flex min-h-[42px] items-center px-4 text-dex-dark bg-secondary-400 border border-dex-mid rounded-sm text-sm italic;
+}
+
+.profile {
+  @apply justify-self-end min-w-[98px] px-3 py-[10px] text-center text-dex-gold bg-[#142a52] border border-dex-gold rounded-sm text-[0.86rem] tracking-widest uppercase;
+}
+
+.sidebar {
+  @apply w-[112px] flex-none px-3 py-[18px] bg-secondary-400 border-[6px] border-double border-dex-mid rounded-sm;
+  box-shadow: 0 6px 14px rgba(59, 42, 26, 0.25);
+}
+
+.sidebar nav {
+  @apply h-full;
+}
+
+.sidebar ul {
+  @apply flex h-full flex-col items-stretch gap-2;
+}
+
+.sidebar li a {
+  @apply flex w-full h-14 items-center justify-center text-dex-dark bg-transparent border border-transparent rounded-sm;
+}
+
+.sidebar li a:hover {
+  @apply bg-dex-light border-dex-mid;
+}
+
+.sidebar li a.active {
+  @apply text-dex-gold bg-primary-400 border-dex-gold;
+}
+
+.page-right > div {
+  @apply min-h-0 overflow-auto p-7 bg-secondary-400 border-[6px] border-double border-dex-mid rounded-sm;
+  box-shadow: 0 6px 14px rgba(59, 42, 26, 0.25);
+}
+
+.content-header {
+  @apply flex items-center min-h-[58px] mb-[22px] pb-[18px] border-b-[3px] border-double border-dex-mid;
+}
+
+.content-header h2 {
+  @apply m-0 text-dex-dark text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.2] tracking-[0.14em] uppercase;
+  font-variant: small-caps;
+}
+
+.large-title {
+  @apply m-0 mb-4 text-dex-dark text-2xl tracking-[0.1em];
+}
+
+.page-right > div > h2 {
+  @apply m-0 mb-5 text-accent-400 text-[1.1rem] tracking-[0.16em] uppercase italic;
+}
+
+.pokedex-counter {
+  @apply flex flex-wrap gap-3 mb-5;
+}
+
+.pokedex-counter div {
+  @apply px-4 py-2 text-[0.8rem] text-secondary-400 bg-dex-dark border border-dex-gold rounded-sm tracking-[0.18em];
+}
+
+.pokedex-counter div span {
+  @apply ml-2 text-[1rem] text-dex-gold;
+}
+
+.pokedex-screen {
+  @apply flex items-start gap-5 p-4 bg-primary-400 border-[6px] border-double border-dex-gold rounded-sm;
+}
+
+.pokemon-preview {
+  @apply flex w-[260px] flex-none flex-col items-center gap-3 p-3 text-center bg-dex-light border border-dex-mid rounded-sm;
+}
+
+.pokemon-preview-screen {
+  @apply flex w-full aspect-square items-center justify-center border-[5px] border-double border-dex-mid;
+  border-radius: 999px 999px 4px 4px;
+  background-image: radial-gradient(circle at 50% 40%, #fbf1d3 0%, #e2c98e 100%);
+  box-shadow: inset 0 0 18px rgba(59, 42, 26, 0.35);
+}
+
+.pokemon-sprite {
+  @apply w-[78%] h-[78%] object-contain;
+  image-rendering: pixelated;
+}
+
+.pokemon-preview-name {
+  @apply text-[1.25rem] uppercase tracking-[0.14em];
+}
+
+.pokemon-preview-category {
+  @apply text-[0.85rem] text-primary-400 italic;
+}
+
+.pokedex-button {
+  @apply inline-flex items-center justify-center px-4 py-2 text-[0.8rem] text-secondary-400 bg-accent-400 border border-dex-gold rounded-sm cursor-pointer uppercase tracking-[0.16em];
+  box-shadow: 0 2px 0 #4a1414;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.pokedex-button:hover {
+  background: #a33636;
+}
+
+.pokedex-button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.pokedex-button:focus-visible {
+  outline: 3px solid #c9a227;
+  outline-offset: 2px;
+}
+
+.pokemon-list {
+  @apply flex-1 min-w-0 flex flex-col gap-1 p-2 bg-secondary-400 border border-dex-mid rounded-sm;
+}
+
+.pokemon-row {
+  @apply flex items-center gap-3 px-3 py-2 border border-transparent rounded-sm cursor-pointer;
+  border-bottom-color: #d9c28a;
+}
+
+.pokemon-row:hover {
+  @apply bg-dex-light;
+}
+
+.pokemon-row.selected {
+  @apply text-secondary-400 bg-accent-400 border-dex-gold;
+}
+
+.pokemon-row-number {
+  @apply w-12 flex-none text-[0.85rem] text-primary-400 italic;
+}
+
+.pokemon-row.selected .pokemon-row-number {
+  @apply text-dex-gold;
+}
+
+.pokemon-row-name {
+  @apply flex-1 min-w-0 uppercase tracking-[0.12em] truncate;
+}
+
+/* Sello de lacre: apagado si no está capturado, rojo con borde dorado si lo está */
+.pokeball {
+  @apply relative block w-5 h-5 flex-none rounded-full border-2 border-dex-mid opacity-40;
+  background: radial-gradient(circle at 35% 35%, #e8d5a8 0%, #c9b27a 100%);
+}
+
+.pokeball.caught {
+  @apply opacity-100 border-dex-gold;
+  background: radial-gradient(circle at 35% 35%, #c24a4a 0%, #8c2a2a 70%);
+  box-shadow: 0 0 0 2px #3b2a1a;
+}
+
+.pokemon-detail {
+  @apply flex items-start gap-6 p-4 bg-primary-400 border-[6px] border-double border-dex-gold rounded-sm;
+}
+
+.pokemon-detail .pokemon-preview-screen {
+  @apply w-[260px] flex-none;
+}
+
+.pokemon-data {
+  @apply flex flex-1 min-w-0 flex-col gap-2 p-4 bg-secondary-400 border border-dex-mid rounded-sm;
+}
+
+.pokemon-data-category {
+  @apply mb-1 text-[1.05rem] uppercase tracking-[0.14em] text-accent-400 italic;
+}
+
+.pokemon-data-row {
+  @apply flex justify-between gap-4 px-3 py-2 bg-dex-light border border-dex-mid rounded-sm text-[0.9rem] tracking-wider;
+}
+
+.pokemon-data-description {
+  @apply m-0 mt-2 p-3 bg-[#fbf3dc] border border-dashed border-dex-mid rounded-sm text-[0.95rem] leading-relaxed italic;
+  font-weight: 400;
+}
+
+.pokemon-data-actions {
+  @apply flex flex-wrap gap-3 mt-3;
+}
+
+@media (max-width: 720px) {
+  #root {
+    @apply p-[10px];
+  }
+
+  #root .page {
+    @apply flex-col gap-[10px];
+  }
+
+  #root .page .page-right {
+    @apply flex-1 gap-[10px];
+  }
+
+  #root header.page-header {
+    @apply grid-cols-[1fr_auto] min-h-[64px] px-3 py-[10px];
+  }
+
+  .searchbar {
+    @apply col-span-2 row-start-2 min-h-[38px] mt-2;
+  }
+
+  .profile {
+    @apply min-w-[76px];
+  }
+
+  .sidebar {
+    @apply w-full h-[68px] flex-none p-[6px];
+  }
+
+  .sidebar ul {
+    @apply h-full flex-row;
+  }
+
+  .sidebar li {
+    @apply flex-1;
+  }
+
+  .sidebar li a {
+    @apply h-[54px];
+  }
+
+  .page-right > div {
+    @apply p-[18px];
+  }
+
+  .pokedex-screen,
+  .pokemon-detail {
+    @apply flex-col items-stretch;
+  }
+
+  .pokemon-preview,
+  .pokemon-detail .pokemon-preview-screen {
+    @apply w-full;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply scroll-auto;
+    transition-duration: 0.01ms !important;
+  }
+}
